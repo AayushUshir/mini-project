@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes - FitZone Gym</title>
+    <link rel="stylesheet" href="gym-styles-FINAL.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><div class="logo-container">
+                <span class="logo-icon"></span><h1>FitZone Gym</h1></div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="gym-index-FINAL.html">Home</a></li>
+                <li><a href="gym-classes-FINAL.html" class="active">Classes</a></li>
+                <li><a href="gym-trainers-FINAL.html">Trainers</a></li>
+                <li><a href="gym-membership-FINAL.html">Membership</a></li>
+                <li><a href="gym-profile-FINAL.html">Profile</a></li>
+                <li><a href="gym-login-FINAL.html">Login</a></li>
+                <li><a href="gym-cart-FINAL.html">Cart (<span class="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Classes Header -->
+    <section class="featured" style="padding-top:100px;">
+        <div class="container">
+            <h2>All Fitness Classes</h2>
+            <div class="class-grid">
+                <!-- Class 1 -->
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&h=400&fit=crop" alt="Strength Training">
+                        <span class="class-tag">Strength</span>
+                    </div>
+                    <div class="class-info">
+                        <h3>Strength Training</h3>
+                        <p class="trainer">Trainer: Mike Johnson</p>
+                        <p class="duration">⏱️ 60 mins | 🔥 High Intensity</p>
+                        <p class="price">₹500/session</p>
+                        <button class="btn-book" onclick="addClass('Strength Training', 500, 'Mike Johnson')">Book Class</button>
+                    </div>
+                </div>
+
+                <!-- Class 2 -->
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&h=400&fit=crop" alt="Yoga">
+                        <span class="class-tag">Wellness</span>
+                    </div>
+                    <div class="class-info">
+                        <h3>Power Yoga</h3>
+                        <p class="trainer">Trainer: Sarah Williams</p>
+                        <p class="duration">⏱️ 45 mins | 🧘 Medium Intensity</p>
+                        <p class="price">₹400/session</p>
+                        <button class="btn-book" onclick="addClass('Power Yoga', 400, 'Sarah Williams')">Book Class</button>
+                    </div>
+                </div>
+
+                <!-- Class 3 -->
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&h=400&fit=crop" alt="Cardio">
+                        <span class="class-tag">Cardio</span>
+                    </div>
+                    <div class="class-info">
+                        <h3>HIIT Cardio</h3>
+                        <p class="trainer">Trainer: Alex Martinez</p>
+                        <p class="duration">⏱️ 30 mins | 🔥 Very High Intensity</p>
+                        <p class="price">₹450/session</p>
+                        <button class="btn-book" onclick="addClass('HIIT Cardio', 450, 'Alex Martinez')">Book Class</button>
+                    </div>
+                </div>
+
+                <!-- Class 4 -->
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&h=400&fit=crop" alt="CrossFit">
+                        <span class="class-tag">CrossFit</span>
+                    </div>
+                    <div class="class-info">
+                        <h3>CrossFit Training</h3>
+                        <p class="trainer">Trainer: Chris Davis</p>
+                        <p class="duration">⏱️ 90 mins | 🔥 Extreme Intensity</p>
+                        <p class="price">₹600/session</p>
+                        <button class="btn-book" onclick="addClass('CrossFit Training', 600, 'Chris Davis')">Book Class</button>
+                    </div>
+                </div>
+
+                <!-- Class 5 -->
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=500&h=400&fit=crop" alt="Pilates">
+                        <span class="class-tag">Wellness</span>
+                    </div>
+                    <div class="class-info">
+                        <h3>Pilates</h3>
+                        <p class="trainer">Trainer: Emma Wilson</p>
+                        <p class="duration">⏱️ 50 mins | 🧘 Low Intensity</p>
+                        <p class="price">₹350/session</p>
+                        <button class="btn-book" onclick="addClass('Pilates', 350, 'Emma Wilson')">Book Class</button>
+                    </div>
+                </div>
+
+                <!-- Class 6 -->
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&h=400&fit=crop" alt="Boxing">
+                        <span class="class-tag">Combat</span>
+                    </div>
+                    <div class="class-info">
+                        <h3>Boxing Fitness</h3>
+                        <p class="trainer">Trainer: Ryan Cooper</p>
+                        <p class="duration">⏱️ 60 mins | 🔥 High Intensity</p>
+                        <p class="price">₹550/session</p>
+                        <button class="btn-book" onclick="addClass('Boxing Fitness', 550, 'Ryan Cooper')">Book Class</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FitZone Gym. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="gym-cart.js"></script>
+    <script>
+        // ========== EXPERIMENT 6: ADVANCED JAVASCRIPT ==========
+        
+        // 1. CONSTRUCTOR FUNCTION - Create FitnessClass Objects
+        function FitnessClass(name, price, trainer, duration, intensity) {
+            this.name = name;
+            this.price = price;
+            this.trainer = trainer;
+            this.duration = duration;
+            this.intensity = intensity;
+            this.isAvailable = function() {
+                return 'Available for Booking';
+            };
+            this.getDetails = function() {
+                return this.name + ' with ' + this.trainer + ' - ₹' + this.price.toLocaleString('en-IN') + 
+                       ' (' + this.duration + ' mins, ' + this.intensity + ' intensity)';
+            };
+        }
+        
+        // Creating fitness class objects using constructor
+        const strengthClass = new FitnessClass('Strength Training', 500, 'Mike Johnson', 60, 'High');
+        const yogaClass = new FitnessClass('Power Yoga', 400, 'Sarah Williams', 45, 'Medium');
+        const hiitClass = new FitnessClass('HIIT Cardio', 450, 'Alex Martinez', 30, 'Very High');
+        const crossfitClass = new FitnessClass('CrossFit', 600, 'Chris Davis', 90, 'Extreme');
+        
+        console.log('========== CONSTRUCTOR FUNCTION ==========');
+        console.log(strengthClass.getDetails());
+        console.log(yogaClass.getDetails());
+        console.log(hiitClass.getDetails());
+        console.log(crossfitClass.getDetails());
+        console.log('==========================================');
+    </script>
+</body>
+</html>

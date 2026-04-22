@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Locations - FitZone Gym</title>
+    <link rel="stylesheet" href="gym-styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <style>
+        .location-section{padding:80px 20px;background:#f5f5f5;min-height:100vh;}
+        .location-container{max-width:1200px;margin:0 auto;}
+        .page-title{text-align:center;font-size:2.5rem;color:#1a1a1a;margin-bottom:20px;}
+        .btn-location{padding:12px 30px;background:#ff6b35;color:white;border:none;border-radius:8px;cursor:pointer;font-weight:700;margin:10px;transition:all 0.3s;}
+        .btn-location:hover{background:#e55a2b;transform:translateY(-2px);}
+        #map{height:500px;border-radius:15px;box-shadow:0 5px 25px rgba(0,0,0,0.15);margin:30px 0;}
+        .location-info{background:white;padding:20px;border-radius:10px;margin-top:20px;box-shadow:0 2px 15px rgba(0,0,0,0.1);}
+        .alert-box{background:#fff3cd;border-left:4px solid #ffc107;padding:15px;border-radius:8px;margin:20px 0;}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+    <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" style="vertical-align:middle;margin-right:10px;">
+        <circle cx="40" cy="40" r="38" fill="#ff6b35" stroke="#1a1a1a" stroke-width="3"/>
+        <circle cx="40" cy="40" r="32" fill="white" stroke="#ff6b35" stroke-width="2"/>
+        <rect x="12" y="35" width="8" height="10" fill="#ff6b35" rx="1"/>
+        <rect x="13" y="33" width="6" height="14" fill="#1a1a1a" rx="1"/>
+        <rect x="20" y="37" width="12" height="6" fill="#2c2c2c"/>
+        <rect x="32" y="34" width="16" height="12" fill="#ff6b35" rx="2"/>
+        <line x1="34" y1="34" x2="34" y2="46" stroke="#1a1a1a" stroke-width="0.5"/>
+        <line x1="37" y1="34" x2="37" y2="46" stroke="#1a1a1a" stroke-width="0.5"/>
+        <line x1="40" y1="34" x2="40" y2="46" stroke="#1a1a1a" stroke-width="0.5"/>
+        <line x1="43" y1="34" x2="43" y2="46" stroke="#1a1a1a" stroke-width="0.5"/>
+        <line x1="46" y1="34" x2="46" y2="46" stroke="#1a1a1a" stroke-width="0.5"/>
+        <rect x="48" y="37" width="12" height="6" fill="#2c2c2c"/>
+        <rect x="60" y="35" width="8" height="10" fill="#ff6b35" rx="1"/>
+        <rect x="61" y="33" width="6" height="14" fill="#1a1a1a" rx="1"/>
+        <text x="40" y="62" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">FitZone</text>
+    </svg>
+    <h1 style="display:inline;vertical-align:middle;">FitZone Gym</h1>
+</div>
+    </nav>
+
+    <section class="location-section">
+        <div class="location-container">
+            <h1 class="page-title">🗺️ Find Our Gym</h1>
+            <p style="text-align:center;color:#666;margin-bottom:30px;">Locate FitZone Gym branches near you</p>
+
+            <div style="text-align:center;">
+                <button class="btn-location" onclick="checkGeolocation()">📍 Check Location Support</button>
+                <button class="btn-location" onclick="getUserLocation()">📍 Use My Location</button>
+            </div>
+
+            <div id="alertBox"></div>
+
+            <div id="map"></div>
+
+            <div class="location-info">
+                <h3 style="color:#ff6b35;margin-bottom:15px;">📍 Our Locations:</h3>
+                <ul style="line-height:2;">
+                    <li><strong>FitZone Bandra:</strong> 123 Fitness Street, Bandra West, Mumbai - 400050</li>
+                    <li><strong>FitZone Andheri:</strong> 456 Gym Road, Andheri East, Mumbai - 400069</li>
+                    <li><strong>FitZone Powai:</strong> 789 Health Avenue, Powai, Mumbai - 400076</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FitZone Gym. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="gym-cart.js"></script>
+    <script>
+        let map;
+        let userMarker;
+
+        // Initialize map
+        function initMap() {
+            // Task 3: Initialize map at Zoom Level 18 (Street Level)
+            map = L.map('map').setView([19.0760, 72.8777], 12);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Add gym locations with custom SVG icon
+            const gymLocations = [
+                {name: 'FitZone Bandra', lat: 19.0596, lng: 72.8295},
+                {name: 'FitZone Andheri', lat: 19.1136, lng: 72.8697},
+                {name: 'FitZone Powai', lat: 19.1197, lng: 72.9047}
+            ];
+
+            // Custom icon using SVG logo
+            const customIcon = L.divIcon({
+                html: `<svg width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" fill="red" stroke="black" stroke-width="2"/>
+                        <circle cx="20" cy="20" r="12" fill="white" stroke="black" stroke-width="2"/>
+                        <circle cx="20" cy="20" r="4" fill="black"/>
+                       </svg>`,
+                className: '',
+                iconSize: [40, 40],
+                iconAnchor: [20, 40],
+                popupAnchor: [0, -40]
+            });
+
+            gymLocations.forEach(gym => {
+                const marker = L.marker([gym.lat, gym.lng], {icon: customIcon}).addTo(map);
+                marker.bindPopup(`<strong>${gym.name}</strong><br>Welcome to my current coordinates!`);
+            });
+        }
+
+        // Task 2: The Location Trigger
+        function checkGeolocation() {
+            const alertBox = document.getElementById('alertBox');
+            
+            // Check if browser supports Geolocation
+            if (!navigator.geolocation) {
+                alertBox.innerHTML = '<div class="alert-box" style="background:#f8d7da;border-left-color:#dc3545;">' +
+                                    '<strong>❌ Location Services Disabled</strong><br>' +
+                                    'Your browser does not support geolocation.' +
+                                    '</div>';
+                return;
+            }
+
+            // Get position with altitude and accuracy
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const altitude = position.coords.altitude;
+                    const accuracy = position.coords.accuracy;
+                    
+                    let message = '<div class="alert-box" style="background:#d4edda;border-left-color:#28a745;">' +
+                                 '<strong>✅ Geolocation Supported!</strong><br>';
+                    
+                    // Alert user with Altitude and Accuracy
+                    if (altitude !== null && altitude !== undefined) {
+                        message += '<strong>Altitude:</strong> ' + altitude.toFixed(2) + ' meters<br>';
+                        alert('Altitude: ' + altitude.toFixed(2) + ' meters\nAccuracy: ' + accuracy.toFixed(2) + ' meters');
+                    } else {
+                        message += '<strong>Altitude:</strong> Not available<br>';
+                        alert('Altitude: Not available\nAccuracy: ' + accuracy.toFixed(2) + ' meters');
+                    }
+                    
+                    message += '<strong>Accuracy:</strong> ' + accuracy.toFixed(2) + ' meters<br>';
+                    message += '<strong>Latitude:</strong> ' + position.coords.latitude.toFixed(4) + '<br>';
+                    message += '<strong>Longitude:</strong> ' + position.coords.longitude.toFixed(4);
+                    message += '</div>';
+                    
+                    alertBox.innerHTML = message;
+                },
+                function(error) {
+                    alertBox.innerHTML = '<div class="alert-box" style="background:#f8d7da;border-left-color:#dc3545;">' +
+                                        '<strong>❌ Location Services Disabled</strong><br>' +
+                                        'Error: ' + error.message +
+                                        '</div>';
+                },
+                {enableHighAccuracy: true}
+            );
+        }
+
+        // Get user location and show on map
+        function getUserLocation() {
+            if (!navigator.geolocation) {
+                alert('Geolocation is not supported by your browser');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+
+                    // Task 3: Zoom Level 18 (Street Level)
+                    map.setView([lat, lng], 18);
+
+                    // Remove existing user marker if any
+                    if (userMarker) {
+                        map.removeLayer(userMarker);
+                    }
+
+                    // Custom icon for user location
+                    const userIcon = L.divIcon({
+                        html: `<svg width="50" height="50" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="25" cy="25" r="23" fill="red" stroke="black" stroke-width="2"/>
+                                <circle cx="25" cy="25" r="15" fill="white" stroke="black" stroke-width="2"/>
+                                <circle cx="25" cy="25" r="6" fill="black"/>
+                               </svg>`,
+                        className: '',
+                        iconSize: [50, 50],
+                        iconAnchor: [25, 50],
+                        popupAnchor: [0, -50]
+                    });
+
+                    // Add draggable marker with custom InfoWindow
+                    userMarker = L.marker([lat, lng], {
+                        icon: userIcon,
+                        draggable: true
+                    }).addTo(map);
+
+                    // Task 3: Custom InfoWindow with text "Welcome to my current coordinates!"
+                    userMarker.bindPopup('<strong>📍 You are here!</strong><br><i>Welcome to my current coordinates!</i>').openPopup();
+
+                    // Update popup when dragged
+                    userMarker.on('dragend', function() {
+                        const newPos = userMarker.getLatLng();
+                        userMarker.bindPopup('<strong>📍 You are here!</strong><br><i>Welcome to my current coordinates!</i><br>' +
+                                           'Lat: ' + newPos.lat.toFixed(4) + '<br>Lng: ' + newPos.lng.toFixed(4))
+                                     .openPopup();
+                    });
+                },
+                function(error) {
+                    alert('Unable to get your location: ' + error.message);
+                }
+            );
+        }
+
+        window.onload = initMap;
+    </script>
+</body>
+</html>

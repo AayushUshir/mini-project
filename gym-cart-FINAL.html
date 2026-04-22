@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - FitZone Gym</title>
+    <link rel="stylesheet" href="gym-styles-FINAL.css">
+    <style>
+        .cart-section{padding:100px 20px;background:#f5f5f5;min-height:100vh;}
+        .cart-container{max-width:900px;margin:0 auto;}
+        .cart-item{background:white;padding:20px;border-radius:10px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        .item-info h4{color:#1a1a1a;margin-bottom:5px;}
+        .item-info p{color:#666;font-size:0.9rem;}
+        .item-controls{display:flex;gap:15px;align-items:center;}
+        .qty-btn{padding:8px 15px;background:#ff6b35;color:white;border:none;border-radius:5px;cursor:pointer;font-weight:bold;}
+        .qty-btn:hover{background:#e55a2b;}
+        .qty-display{font-size:1.2rem;font-weight:bold;color:#1a1a1a;}
+        .remove-btn{padding:8px 15px;background:#dc3545;color:white;border:none;border-radius:5px;cursor:pointer;}
+        .remove-btn:hover{background:#c82333;}
+        .price-tag{font-size:1.3rem;font-weight:bold;color:#ff6b35;}
+        .cart-summary{background:white;padding:30px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.1);margin-top:30px;}
+        .summary-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e0e0e0;}
+        .summary-row.total{border-top:3px solid #ff6b35;border-bottom:none;font-size:1.5rem;font-weight:bold;margin-top:10px;}
+        .btn-checkout{width:100%;padding:15px;background:#ff6b35;color:white;border:none;border-radius:8px;font-size:1.2rem;font-weight:bold;cursor:pointer;margin-top:20px;transition:all 0.3s;}
+        .btn-checkout:hover{background:#e55a2b;transform:translateY(-2px);}
+        .empty-cart{text-align:center;padding:60px 20px;background:white;border-radius:15px;}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><div class="logo-container">
+                <span class="logo-icon"></span><h1>FitZone Gym</h1></div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="gym-index-FINAL.html">Home</a></li>
+                <li><a href="gym-classes-FINAL.html">Classes</a></li>
+                <li><a href="gym-trainers.html">Trainers</a></li>
+                <li><a href="gym-membership.html">Membership</a></li>
+                <li><a href="gym-profile-FINAL.html">Profile</a></li>
+                <li><a href="gym-login.html">Login</a></li>
+                <li><a href="gym-cart-FINAL.html" class="active">Cart (<span class="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="cart-section">
+        <div class="cart-container">
+            <h2 style="text-align:center;font-size:2.5rem;color:#1a1a1a;margin-bottom:40px;">🛒 Your Cart</h2>
+
+            <div id="cartItems"></div>
+
+            <div id="cartSummary" style="display:none;">
+                <div class="cart-summary">
+                    <h3 style="color:#1a1a1a;margin-bottom:20px;">Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Processing Fee:</span>
+                        <span id="processingFee">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (18%):</span>
+                        <span id="tax">₹0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">₹0</span>
+                    </div>
+                    <button class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FitZone Gym. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== JSON EXPERIMENT INTEGRATED INTO CART ==========
+        
+        // EXPERIMENT 7-1: Storing & Retrieving JSON (localStorage)
+        function getCart() {
+            // Retrieve JSON from localStorage and parse it
+            const cartJSON = localStorage.getItem('fitZoneCart');
+            return cartJSON ? JSON.parse(cartJSON) : [];
+        }
+
+        function saveCart(cart) {
+            // Convert cart to JSON and store in localStorage
+            const cartJSON = JSON.stringify(cart);
+            localStorage.setItem('fitZoneCart', cartJSON);
+            console.log('Cart saved as JSON:', cartJSON);
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const totalItems = cart.reduce((total, item) => total + (item.sessions || 1), 0);
+            const cartCountElements = document.querySelectorAll('.cart-count');
+            cartCountElements.forEach(el => {
+                el.textContent = totalItems;
+            });
+        }
+
+        // ========== EXPERIMENT 6: ADVANCED JAVASCRIPT ==========
+        
+        // 4. DEFAULT PARAMETERS - Calculate total with default fees
+        function calculateOrderTotal(subtotal, processingFee = 100, taxRate = 0.18, discount = 0) {
+            const processing = processingFee;
+            const tax = Math.round(subtotal * taxRate);
+            const discountAmount = Math.round(subtotal * discount);
+            const total = subtotal + processing + tax - discountAmount;
+            
+            return {
+                subtotal: subtotal,
+                processingFee: processing,
+                tax: tax,
+                discount: discountAmount,
+                total: total
+            };
+        }
+
+        function displayCart() {
+            const cart = getCart();
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = `
+                    <div class="empty-cart">
+                        <div style="font-size:5rem;margin-bottom:20px;">🛒</div>
+                        <h3 style="color:#1a1a1a;margin-bottom:15px;">Your cart is empty</h3>
+                        <p style="color:#666;margin-bottom:25px;">Add some classes or memberships to get started!</p>
+                        <a href="gym-classes-FINAL.html" style="display:inline-block;padding:12px 30px;background:#ff6b35;color:white;text-decoration:none;border-radius:8px;font-weight:bold;">Browse Classes</a>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * (item.sessions || 1);
+                subtotal += itemTotal;
+
+                html += `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h4>${item.name || item.className}</h4>
+                            <p>${item.trainer || item.duration || ''}</p>
+                        </div>
+                        <div class="item-controls">
+                            <button class="qty-btn" onclick="decreaseQty(${index})">−</button>
+                            <span class="qty-display">${item.sessions || 1}</span>
+                            <button class="qty-btn" onclick="increaseQty(${index})">+</button>
+                            <span class="price-tag">₹${itemTotal.toLocaleString('en-IN')}</span>
+                            <button class="remove-btn" onclick="removeItem(${index})">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsDiv.innerHTML = html;
+
+            // Using DEFAULT PARAMETERS to calculate total
+            const orderTotal = calculateOrderTotal(subtotal);
+
+            document.getElementById('subtotal').textContent = '₹' + orderTotal.subtotal.toLocaleString('en-IN');
+            document.getElementById('processingFee').textContent = '₹' + orderTotal.processingFee.toLocaleString('en-IN');
+            document.getElementById('tax').textContent = '₹' + orderTotal.tax.toLocaleString('en-IN');
+            document.getElementById('total').textContent = '₹' + orderTotal.total.toLocaleString('en-IN');
+            cartSummary.style.display = 'block';
+        }
+
+        function increaseQty(index) {
+            const cart = getCart();
+            cart[index].sessions = (cart[index].sessions || 1) + 1;
+            saveCart(cart); // JSON stored
+            displayCart();
+            updateCartCount();
+        }
+
+        function decreaseQty(index) {
+            const cart = getCart();
+            if ((cart[index].sessions || 1) > 1) {
+                cart[index].sessions -= 1;
+                saveCart(cart); // JSON stored
+                displayCart();
+                updateCartCount();
+            }
+        }
+
+        function removeItem(index) {
+            const cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart); // JSON stored
+            displayCart();
+            updateCartCount();
+        }
+
+        // EXPERIMENT 7-2: Sending & Receiving JSON (Simulated)
+        function checkout() {
+            const cart = getCart();
+            if (cart.length === 0) return;
+
+            // Create order object
+            const order = {
+                orderId: Math.floor(Math.random() * 10000),
+                items: cart,
+                timestamp: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            // Convert to JSON (simulate sending to server)
+            const orderJSON = JSON.stringify(order);
+            console.log('Sending order to server (JSON.stringify):', orderJSON);
+            sessionStorage.setItem('lastOrder', orderJSON);
+
+            // Simulate server response (JSON.parse)
+            setTimeout(() => {
+                const receivedOrderJSON = sessionStorage.getItem('lastOrder');
+                const receivedOrder = JSON.parse(receivedOrderJSON);
+                receivedOrder.status = 'confirmed';
+                receivedOrder.confirmationTime = new Date().toLocaleTimeString();
+                
+                console.log('Received confirmation from server (JSON.parse):', receivedOrder);
+                alert('✅ Order #' + receivedOrder.orderId + ' confirmed!\nStatus: ' + receivedOrder.status);
+                
+                localStorage.removeItem('fitZoneCart');
+                displayCart();
+                updateCartCount();
+            }, 500);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCart();
+            updateCartCount();
+        });
+
+        // Console logs for experiments
+        console.log('========== DEFAULT PARAMETERS ==========');
+        console.log('Example 1 - Using all defaults (processing=100, tax=18%):');
+        const example1 = calculateOrderTotal(5000);
+        console.log('Subtotal: ₹' + example1.subtotal + ', Processing: ₹' + example1.processingFee + ', Tax: ₹' + example1.tax + ', Total: ₹' + example1.total);
+        
+        console.log('Example 2 - Custom processing fee (₹200):');
+        const example2 = calculateOrderTotal(5000, 200);
+        console.log('Subtotal: ₹' + example2.subtotal + ', Processing: ₹' + example2.processingFee + ', Total: ₹' + example2.total);
+        
+        console.log('Example 3 - With discount (10% off):');
+        const example3 = calculateOrderTotal(5000, 100, 0.18, 0.10);
+        console.log('Subtotal: ₹' + example3.subtotal + ', Discount: ₹' + example3.discount + ', Total: ₹' + example3.total);
+        console.log('=========================================');
+
+        console.log('========== JSON INTEGRATED IN CART ==========');
+        console.log('✅ JSON.stringify - Cart saved to localStorage');
+        console.log('✅ JSON.parse - Cart retrieved from localStorage');
+        console.log('✅ JSON.stringify - Order sent to server on checkout');
+        console.log('✅ JSON.parse - Confirmation received from server');
+        console.log('============================================');
+    </script>
+</body>
+</html>

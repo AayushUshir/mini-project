@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership - FitZone Gym</title>
+    <link rel="stylesheet" href="gym-styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+    <svg width="50" height="50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" style="vertical-align:middle;margin-right:10px;">
+        <circle cx="40" cy="40" r="38" fill="#ff6b35" stroke="#1a1a1a" stroke-width="3"/>
+        <circle cx="40" cy="40" r="32" fill="white" stroke="#ff6b35" stroke-width="2"/>
+        <rect x="12" y="35" width="8" height="10" fill="#ff6b35" rx="1"/>
+        <rect x="13" y="33" width="6" height="14" fill="#1a1a1a" rx="1"/>
+        <rect x="20" y="37" width="12" height="6" fill="#2c2c2c"/>
+        <rect x="32" y="34" width="16" height="12" fill="#ff6b35" rx="2"/>
+        <line x1="34" y1="34" x2="34" y2="46" stroke="#1a1a1a" stroke-width="0.5"/>
+        <line x1="37" y1="34" x2="37" y2="46" stroke="#1a1a1a" stroke-width="0.5"/>
+        <line x1="40" y1="34" x2="40" y2="46" stroke="#1a1a1a" stroke-width="0.5"/>
+        <line x1="43" y1="34" x2="43" y2="46" stroke="#1a1a1a" stroke-width="0.5"/>
+        <line x1="46" y1="34" x2="46" y2="46" stroke="#1a1a1a" stroke-width="0.5"/>
+        <rect x="48" y="37" width="12" height="6" fill="#2c2c2c"/>
+        <rect x="60" y="35" width="8" height="10" fill="#ff6b35" rx="1"/>
+        <rect x="61" y="33" width="6" height="14" fill="#1a1a1a" rx="1"/>
+        <text x="40" y="62" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#1a1a1a" text-anchor="middle">FitZone</text>
+    </svg>
+    <h1 style="display:inline;vertical-align:middle;">FitZone Gym</h1>
+</div>
+    </nav>
+
+    <section class="membership-preview" style="padding-top:100px;min-height:100vh;">
+        <div class="container">
+            <h2 style="text-align:center;font-size:2.5rem;margin-bottom:20px;">Choose Your Plan</h2>
+            <p style="text-align:center;color:#666;margin-bottom:50px;">Select the perfect membership for your fitness goals</p>
+            
+            <div class="plan-grid">
+                <div class="plan-card">
+                    <h3>Basic</h3>
+                    <p class="plan-price">₹2,000<span>/month</span></p>
+                    <ul>
+                        <li>✅ Gym Access (6 AM - 10 PM)</li>
+                        <li>✅ Locker Facility</li>
+                        <li>✅ Cardio Equipment</li>
+                        <li>✅ Weight Training Area</li>
+                        <li>❌ Personal Trainer</li>
+                        <li>❌ Diet Plan</li>
+                        <li>❌ Group Classes</li>
+                        <li>❌ Spa Access</li>
+                    </ul>
+                    <button class="btn-plan" onclick="addMembership('Basic', 2000, '1 month')">Select Basic</button>
+                </div>
+
+                <div class="plan-card featured-plan">
+                    <span class="popular-badge">Most Popular</span>
+                    <h3>Premium</h3>
+                    <p class="plan-price">₹4,000<span>/month</span></p>
+                    <ul>
+                        <li>✅ All Basic Features</li>
+                        <li>✅ 24/7 Gym Access</li>
+                        <li>✅ Personal Trainer (4 sessions/month)</li>
+                        <li>✅ Customized Diet Plan</li>
+                        <li>✅ Free Group Classes</li>
+                        <li>✅ Body Composition Analysis</li>
+                        <li>✅ Protein Shake Bar Access</li>
+                        <li>❌ Spa Access</li>
+                    </ul>
+                    <button class="btn-plan" onclick="addMembership('Premium', 4000, '1 month')">Select Premium</button>
+                </div>
+
+                <div class="plan-card">
+                    <h3>VIP</h3>
+                    <p class="plan-price">₹6,000<span>/month</span></p>
+                    <ul>
+                        <li>✅ All Premium Features</li>
+                        <li>✅ Personal Trainer (Unlimited)</li>
+                        <li>✅ Spa & Steam Room Access</li>
+                        <li>✅ Nutrition Counseling</li>
+                        <li>✅ Priority Equipment Access</li>
+                        <li>✅ Free Guest Passes (4/month)</li>
+                        <li>✅ Massage Therapy (2/month)</li>
+                        <li>✅ Premium Locker</li>
+                    </ul>
+                    <button class="btn-plan" onclick="addMembership('VIP', 6000, '1 month')">Select VIP</button>
+                </div>
+            </div>
+
+            <div style="margin-top:60px;padding:30px;background:#fff3cd;border-left:5px solid #ffc107;border-radius:10px;">
+                <h3 style="color:#856404;margin-bottom:15px;">💡 Special Offers</h3>
+                <ul style="color:#856404;line-height:2;">
+                    <li><strong>3-Month Plan:</strong> Get 10% discount</li>
+                    <li><strong>6-Month Plan:</strong> Get 20% discount</li>
+                    <li><strong>Annual Plan:</strong> Get 30% discount + Free Personal Training</li>
+                    <li><strong>Student Discount:</strong> 15% off on all plans (Valid ID required)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FitZone Gym. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="gym-cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainers - FitZone Gym</title>
+    <link rel="stylesheet" href="gym-styles-FINAL.css">
+    <style>
+        .trainers-section{padding:100px 20px;background:#f5f5f5;min-height:100vh;}
+        .trainer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;margin-top:50px;}
+        .trainer-card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,0.1);transition:transform 0.3s;}
+        .trainer-card:hover{transform:translateY(-10px);box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+        .trainer-image{height:300px;background:linear-gradient(135deg,#ff6b35,#ff8c5a);display:flex;align-items:center;justify-content:center;font-size:5rem;}
+        .trainer-info{padding:25px;}
+        .trainer-info h3{color:#1a1a1a;margin-bottom:10px;font-size:1.5rem;}
+        .specialty{color:#ff6b35;font-weight:600;margin-bottom:10px;}
+        .experience{color:#666;font-size:0.9rem;margin-bottom:15px;}
+        .certifications{background:#f9f9f9;padding:10px;border-radius:8px;margin-bottom:15px;font-size:0.85rem;}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><div class="logo-container">
+                <span class="logo-icon"></span><h1>FitZone Gym</h1></div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="gym-index-FINAL.html">Home</a></li>
+                <li><a href="gym-classes-FINAL.html">Classes</a></li>
+                <li><a href="gym-trainers-FINAL.html" class="active">Trainers</a></li>
+                <li><a href="gym-membership-FINAL.html">Membership</a></li>
+                <li><a href="gym-profile-FINAL.html">Profile</a></li>
+                <li><a href="gym-login-FINAL.html">Login</a></li>
+                <li><a href="gym-cart-FINAL.html">Cart (<span class="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="trainers-section">
+        <div class="container">
+            <h2 style="text-align:center;font-size:2.5rem;color:#1a1a1a;margin-bottom:20px;">Meet Our Expert Trainers</h2>
+            <p style="text-align:center;color:#666;margin-bottom:30px;">Certified professionals dedicated to your fitness journey</p>
+
+            <div class="trainer-grid">
+                <!-- Trainer 1 -->
+                <div class="trainer-card">
+                    <div class="trainer-image">💪</div>
+                    <div class="trainer-info">
+                        <h3>Mike Johnson</h3>
+                        <p class="specialty">🏋️ Strength & Conditioning Specialist</p>
+                        <p class="experience">📅 12 years experience</p>
+                        <div class="certifications">
+                            ✅ NASM Certified<br>
+                            ✅ CrossFit Level 2<br>
+                            ✅ Sports Nutrition
+                        </div>
+                        <p style="color:#666;font-size:0.9rem;">Specializes in muscle building, powerlifting, and athletic performance training.</p>
+                    </div>
+                </div>
+
+                <!-- Trainer 2 -->
+                <div class="trainer-card">
+                    <div class="trainer-image">🧘‍♀️</div>
+                    <div class="trainer-info">
+                        <h3>Sarah Williams</h3>
+                        <p class="specialty">🧘 Yoga & Wellness Expert</p>
+                        <p class="experience">📅 8 years experience</p>
+                        <div class="certifications">
+                            ✅ RYT-500 Certified<br>
+                            ✅ Pilates Instructor<br>
+                            ✅ Meditation Coach
+                        </div>
+                        <p style="color:#666;font-size:0.9rem;">Expert in power yoga, flexibility training, and mindfulness practices.</p>
+                    </div>
+                </div>
+
+                <!-- Trainer 3 -->
+                <div class="trainer-card">
+                    <div class="trainer-image">🏃</div>
+                    <div class="trainer-info">
+                        <h3>Alex Martinez</h3>
+                        <p class="specialty">🔥 HIIT & Cardio Master</p>
+                        <p class="experience">📅 10 years experience</p>
+                        <div class="certifications">
+                            ✅ ACE Certified<br>
+                            ✅ TRX Training<br>
+                            ✅ Bootcamp Specialist
+                        </div>
+                        <p style="color:#666;font-size:0.9rem;">High-intensity interval training expert focused on fat loss and endurance.</p>
+                    </div>
+                </div>
+
+                <!-- Trainer 4 -->
+                <div class="trainer-card">
+                    <div class="trainer-image">🥊</div>
+                    <div class="trainer-info">
+                        <h3>Ryan Cooper</h3>
+                        <p class="specialty">🥊 Boxing & Combat Training</p>
+                        <p class="experience">📅 15 years experience</p>
+                        <div class="certifications">
+                            ✅ Pro Boxing Coach<br>
+                            ✅ MMA Training<br>
+                            ✅ Self Defense Expert
+                        </div>
+                        <p style="color:#666;font-size:0.9rem;">Former professional boxer specializing in boxing fitness and technique.</p>
+                    </div>
+                </div>
+
+                <!-- Trainer 5 -->
+                <div class="trainer-card">
+                    <div class="trainer-image">🤸</div>
+                    <div class="trainer-info">
+                        <h3>Emma Wilson</h3>
+                        <p class="specialty">🤸 Functional Training & Mobility</p>
+                        <p class="experience">📅 7 years experience</p>
+                        <div class="certifications">
+                            ✅ NSCA Certified<br>
+                            ✅ Functional Movement<br>
+                            ✅ Injury Prevention
+                        </div>
+                        <p style="color:#666;font-size:0.9rem;">Specializes in corrective exercises, mobility, and injury rehabilitation.</p>
+                    </div>
+                </div>
+
+                <!-- Trainer 6 -->
+                <div class="trainer-card">
+                    <div class="trainer-image">⚡</div>
+                    <div class="trainer-info">
+                        <h3>Chris Davis</h3>
+                        <p class="specialty">⚡ CrossFit & Athletic Performance</p>
+                        <p class="experience">📅 11 years experience</p>
+                        <div class="certifications">
+                            ✅ CrossFit Level 3<br>
+                            ✅ Olympic Lifting<br>
+                            ✅ Gymnastics Coach
+                        </div>
+                        <p style="color:#666;font-size:0.9rem;">Elite CrossFit coach focusing on competitive athletes and strength.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FitZone Gym. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="gym-cart.js"></script>
+</body>
+</html>

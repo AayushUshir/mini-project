@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FitZone Gym</title>
+    <link rel="stylesheet" href="gym-styles-FINAL.css">
+    <style>
+        .auth-container{display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#ff6b35 0%,#ff8c5a 100%);padding:20px;}
+        .auth-box{background:white;padding:40px;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.3);width:100%;max-width:450px;}
+        .auth-header{text-align:center;margin-bottom:30px;}
+        .auth-header img{width:80px;height:80px;margin-bottom:15px;}
+        .auth-header h2{color:#1a1a1a;font-size:2rem;margin-bottom:10px;}
+        .form-group{margin-bottom:20px;}
+        .form-group label{display:block;margin-bottom:8px;color:#1a1a1a;font-weight:600;}
+        .form-group input{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:8px;font-size:1rem;transition:border 0.3s;}
+        .form-group input:focus{outline:none;border-color:#ff6b35;}
+        .form-group input.valid{border-color:#28a745;}
+        .form-group input.invalid{border-color:#dc3545;}
+        .error-message{color:#dc3545;font-size:0.85rem;margin-top:5px;display:none;}
+        .error-message.show{display:block;}
+        .btn-login{width:100%;padding:15px;background:#ff6b35;color:white;border:none;border-radius:8px;font-size:1.1rem;font-weight:bold;cursor:pointer;transition:all 0.3s;}
+        .btn-login:hover{background:#e55a2b;transform:translateY(-2px);}
+        .btn-login.shake{animation:shake 0.5s;}
+        @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-10px);}75%{transform:translateX(10px);}}
+        .auth-footer{text-align:center;margin-top:20px;color:#666;}
+        .auth-footer a{color:#ff6b35;text-decoration:none;font-weight:600;}
+        .success-popup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:9999;justify-content:center;align-items:center;}
+        .success-popup.show{display:flex;}
+        .popup-content{background:white;padding:40px;border-radius:20px;text-align:center;animation:popIn 0.3s;}
+        @keyframes popIn{0%{transform:scale(0.5);opacity:0;}100%{transform:scale(1);opacity:1;}}
+        .popup-icon{font-size:60px;margin-bottom:15px;}
+        .popup-content h3{color:#28a745;margin-bottom:10px;}
+        .popup-content p{color:#666;margin-bottom:20px;}
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <img src="gym-logo.svg" alt="FitZone Logo">
+                <h2>Welcome Back!</h2>
+                <p style="color:#666;">Login to continue your fitness journey</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required onblur="validateEmail()">
+                    <span class="error-message" id="emailError">Please enter a valid email</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required onblur="validatePassword()">
+                    <span class="error-message" id="passwordError">Password must be 6-20 characters</span>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginBtn">Login</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="gym-signup.html">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="success-popup" id="successPopup">
+        <div class="popup-content">
+            <div class="popup-icon">✅</div>
+            <h3>Login Successful!</h3>
+            <p>Redirecting to homepage...</p>
+        </div>
+    </div>
+
+    <script>
+        // Email Validation
+        function validateEmail() {
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const value = email.value.trim();
+
+            if (value === '') {
+                email.classList.add('invalid');
+                email.classList.remove('valid');
+                emailError.textContent = 'Email is required!';
+                emailError.classList.add('show');
+                return false;
+            }
+
+            if (!value.includes('@')) {
+                email.classList.add('invalid');
+                email.classList.remove('valid');
+                emailError.textContent = 'Email must contain @';
+                emailError.classList.add('show');
+                return false;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(value)) {
+                email.classList.add('invalid');
+                email.classList.remove('valid');
+                emailError.textContent = 'Please enter a valid email';
+                emailError.classList.add('show');
+                return false;
+            }
+
+            email.classList.add('valid');
+            email.classList.remove('invalid');
+            emailError.classList.remove('show');
+            return true;
+        }
+
+        // Password Validation
+        function validatePassword() {
+            const password = document.getElementById('password');
+            const passwordError = document.getElementById('passwordError');
+            const value = password.value;
+
+            if (value === '') {
+                password.classList.add('invalid');
+                password.classList.remove('valid');
+                passwordError.textContent = 'Password is required!';
+                passwordError.classList.add('show');
+                return false;
+            }
+
+            if (value.length < 6) {
+                password.classList.add('invalid');
+                password.classList.remove('valid');
+                passwordError.textContent = 'Password must be at least 6 characters';
+                passwordError.classList.add('show');
+                return false;
+            }
+
+            if (value.length > 20) {
+                password.classList.add('invalid');
+                password.classList.remove('valid');
+                passwordError.textContent = 'Password must be less than 20 characters';
+                passwordError.classList.add('show');
+                return false;
+            }
+
+            password.classList.add('valid');
+            password.classList.remove('invalid');
+            passwordError.classList.remove('show');
+            return true;
+        }
+
+        // Handle Login
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+
+            if (!isEmailValid || !isPasswordValid) {
+                const btn = document.getElementById('loginBtn');
+                btn.classList.add('shake');
+                setTimeout(() => btn.classList.remove('shake'), 500);
+                return;
+            }
+
+            // Show success popup
+            document.getElementById('successPopup').classList.add('show');
+
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'gym-index-FINAL.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

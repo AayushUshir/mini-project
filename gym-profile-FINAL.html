@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - FitZone Gym</title>
+    <link rel="stylesheet" href="gym-styles-FINAL.css">
+    <style>
+        .profile-section{padding:100px 20px;background:#f5f5f5;min-height:100vh;}
+        .profile-container{max-width:800px;margin:0 auto;background:white;padding:40px;border-radius:20px;box-shadow:0 5px 25px rgba(0,0,0,0.1);}
+        .profile-header{text-align:center;margin-bottom:40px;padding-bottom:20px;border-bottom:3px solid #ff6b35;}
+        .profile-avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#ff6b35,#ff8c5a);display:flex;align-items:center;justify-content:center;font-size:4rem;margin:0 auto 20px;}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+        .form-group{margin-bottom:20px;}
+        .form-group label{display:block;margin-bottom:8px;color:#1a1a1a;font-weight:600;}
+        .form-group input,.form-group select{width:100%;padding:12px;border:2px solid #e0e0e0;border-radius:8px;font-size:1rem;transition:border 0.3s;box-sizing:border-box;}
+        .form-group input:focus,.form-group select:focus{outline:none;border-color:#ff6b35;}
+        .form-group input.valid{border-color:#28a745;}
+        .form-group input.invalid{border-color:#dc3545;}
+        .error-message{color:#dc3545;font-size:0.85rem;margin-top:5px;display:none;}
+        .error-message.show{display:block;}
+        .btn-save{width:100%;padding:15px;background:#ff6b35;color:white;border:none;border-radius:8px;font-size:1.1rem;font-weight:bold;cursor:pointer;transition:all 0.3s;}
+        .btn-save:hover{background:#e55a2b;transform:translateY(-2px);}
+        .success-msg{display:none;background:#d4edda;color:#155724;padding:15px;border-radius:8px;margin-bottom:20px;border-left:4px solid #28a745;}
+        .success-msg.show{display:block;}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><div class="logo-container">
+                <span class="logo-icon"></span><h1>FitZone Gym</h1></div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="gym-index-FINAL.html">Home</a></li>
+                <li><a href="gym-classes-FINAL.html">Classes</a></li>
+                <li><a href="gym-trainers.html">Trainers</a></li>
+                <li><a href="gym-membership.html">Membership</a></li>
+                <li><a href="gym-profile-FINAL.html" class="active">Profile</a></li>
+                <li><a href="gym-login.html">Login</a></li>
+                <li><a href="gym-cart-FINAL.html">Cart (<span class="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="profile-section">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar">👤</div>
+                <h2 style="color:#1a1a1a;margin-bottom:5px;">My Profile</h2>
+                <p style="color:#666;">Update your personal information</p>
+            </div>
+
+            <div class="success-msg" id="successMsg">
+                ✅ Profile updated successfully!
+            </div>
+
+            <form id="profileForm" onsubmit="handleProfileUpdate(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" id="firstName" placeholder="Enter first name" required onblur="validateName('firstName','firstNameError')">
+                        <span class="error-message" id="firstNameError">Only letters, min 2 characters</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" id="lastName" placeholder="Enter last name" required onblur="validateName('lastName','lastNameError')">
+                        <span class="error-message" id="lastNameError">Only letters, min 2 characters</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="email" placeholder="your.email@example.com" required onblur="validateEmail()">
+                    <span class="error-message" id="emailError">Please enter a valid email</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="10-digit mobile number" required onblur="validatePhone()">
+                    <span class="error-message" id="phoneError">Enter valid 10-digit number</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" id="dob" required onblur="validateDOB()">
+                        <span class="error-message" id="dobError">You must be 16 years or older</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Age *</label>
+                        <input type="number" id="age" placeholder="Will auto-calculate" readonly style="background:#f5f5f5;cursor:not-allowed;">
+                        <span class="error-message" id="ageError">Age must be 16-80</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender * <span style="font-size:0.85rem;color:#666;">(Select one)</span></label>
+                    <div style="display:flex;gap:30px;margin-top:10px;">
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                            <input type="checkbox" name="gender" value="male" onchange="handleGenderCheckbox(this)" style="width:18px;height:18px;cursor:pointer;">
+                            <span style="color:#1a1a1a;">Male</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                            <input type="checkbox" name="gender" value="female" onchange="handleGenderCheckbox(this)" style="width:18px;height:18px;cursor:pointer;">
+                            <span style="color:#1a1a1a;">Female</span>
+                        </label>
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                            <input type="checkbox" name="gender" value="other" onchange="handleGenderCheckbox(this)" style="width:18px;height:18px;cursor:pointer;">
+                            <span style="color:#1a1a1a;">Other</span>
+                        </label>
+                    </div>
+                    <span class="error-message" id="genderError">Please select a gender</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fitness Goal *</label>
+                        <select id="goal" required>
+                            <option value="">Select Goal</option>
+                            <option value="weight-loss">Weight Loss</option>
+                            <option value="muscle-gain">Muscle Gain</option>
+                            <option value="fitness">General Fitness</option>
+                            <option value="strength">Strength Training</option>
+                            <option value="flexibility">Flexibility</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Workout Time *</label>
+                        <select id="workoutTime" required>
+                            <option value="">Select Time</option>
+                            <option value="morning">Morning (5 AM - 9 AM)</option>
+                            <option value="afternoon">Afternoon (12 PM - 4 PM)</option>
+                            <option value="evening">Evening (5 PM - 9 PM)</option>
+                            <option value="night">Night (9 PM - 11 PM)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-save">💾 Save Profile</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FitZone Gym. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="gym-cart.js"></script>
+    <script>
+        // Form validation functions
+        function validateName(fieldId, errorId) {
+            const field = document.getElementById(fieldId);
+            const error = document.getElementById(errorId);
+            const value = field.value.trim();
+
+            if (value === '' || !/^[A-Za-z]+$/.test(value) || value.length < 2) {
+                field.classList.add('invalid');
+                field.classList.remove('valid');
+                error.classList.add('show');
+                return false;
+            }
+            field.classList.add('valid');
+            field.classList.remove('invalid');
+            error.classList.remove('show');
+            return true;
+        }
+
+        function validateEmail() {
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const value = email.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailRegex.test(value)) {
+                email.classList.add('invalid');
+                email.classList.remove('valid');
+                emailError.classList.add('show');
+                return false;
+            }
+            email.classList.add('valid');
+            email.classList.remove('invalid');
+            emailError.classList.remove('show');
+            return true;
+        }
+
+        function validatePhone() {
+            const phone = document.getElementById('phone');
+            const phoneError = document.getElementById('phoneError');
+            if (!/^[0-9]{10}$/.test(phone.value.trim())) {
+                phone.classList.add('invalid');
+                phone.classList.remove('valid');
+                phoneError.classList.add('show');
+                return false;
+            }
+            phone.classList.add('valid');
+            phone.classList.remove('invalid');
+            phoneError.classList.remove('show');
+            return true;
+        }
+
+        function validateDOB() {
+            const dob = document.getElementById('dob');
+            const age = document.getElementById('age');
+            const dobError = document.getElementById('dobError');
+            const ageError = document.getElementById('ageError');
+            
+            if (!dob.value) {
+                dob.classList.add('invalid');
+                dob.classList.remove('valid');
+                dobError.classList.add('show');
+                return false;
+            }
+
+            const birthDate = new Date(dob.value);
+            const today = new Date();
+            let calculatedAge = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                calculatedAge--;
+            }
+
+            age.value = calculatedAge;
+
+            if (calculatedAge < 16 || calculatedAge > 80) {
+                dob.classList.add('invalid');
+                dob.classList.remove('valid');
+                age.classList.add('invalid');
+                age.classList.remove('valid');
+                dobError.classList.add('show');
+                ageError.classList.add('show');
+                return false;
+            }
+
+            dob.classList.add('valid');
+            dob.classList.remove('invalid');
+            age.classList.add('valid');
+            age.classList.remove('invalid');
+            dobError.classList.remove('show');
+            ageError.classList.remove('show');
+            return true;
+        }
+
+        function handleGenderCheckbox(checkbox) {
+            const checkboxes = document.querySelectorAll('input[name="gender"]');
+            const genderError = document.getElementById('genderError');
+            
+            checkboxes.forEach(cb => {
+                if (cb !== checkbox) {
+                    cb.checked = false;
+                }
+            });
+
+            const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+            if (anyChecked) {
+                genderError.classList.remove('show');
+            }
+        }
+
+        function validateGender() {
+            const checkboxes = document.querySelectorAll('input[name="gender"]');
+            const genderError = document.getElementById('genderError');
+            const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+
+            if (!anyChecked) {
+                genderError.classList.add('show');
+                return false;
+            }
+            genderError.classList.remove('show');
+            return true;
+        }
+
+        function handleProfileUpdate(event) {
+            event.preventDefault();
+            if (validateName('firstName', 'firstNameError') && 
+                validateName('lastName', 'lastNameError') && 
+                validateEmail() && 
+                validatePhone() && 
+                validateDOB() &&
+                validateGender()) {
+                document.getElementById('successMsg').classList.add('show');
+                setTimeout(() => document.getElementById('successMsg').classList.remove('show'), 3000);
+            }
+        }
+
+        // ========== EXPERIMENT 6: ADVANCED JAVASCRIPT ==========
+        
+        // 3. CALL / APPLY / BIND METHODS
+        
+        // Member objects
+        const member1 = {
+            name: 'Raj Sharma',
+            email: 'raj@email.com',
+            plan: 'Premium',
+            points: 450
+        };
+        
+        const member2 = {
+            name: 'Priya Patel',
+            email: 'priya@email.com',
+            plan: 'VIP',
+            points: 180
+        };
+        
+        // Function to display member summary
+        function displayMemberSummary() {
+            return 'Member: ' + this.name + ' | Email: ' + this.email + 
+                   ' | Plan: ' + this.plan + ' | Points: ' + this.points;
+        }
+        
+        // Function to add loyalty points
+        function addLoyaltyPoints(points, reason) {
+            this.points += points;
+            return this.name + ' earned ' + points + ' points for ' + reason + 
+                   '. Total: ' + this.points;
+        }
+        
+        console.log('========== CALL / APPLY / BIND ==========');
+        
+        // CALL METHOD - passes arguments individually
+        console.log('--- Using call() ---');
+        console.log(displayMemberSummary.call(member1));
+        console.log(displayMemberSummary.call(member2));
+        console.log(addLoyaltyPoints.call(member1, 50, 'completing 10 workouts'));
+        
+        // APPLY METHOD - passes arguments as array
+        console.log('--- Using apply() ---');
+        console.log(addLoyaltyPoints.apply(member2, [30, 'referring a friend']));
+        
+        // BIND METHOD - creates bound function
+        console.log('--- Using bind() ---');
+        const getMember1Info = displayMemberSummary.bind(member1);
+        console.log(getMember1Info()); // Can call anytime, always uses member1
+        
+        const addPointsToMember2 = addLoyaltyPoints.bind(member2);
+        console.log(addPointsToMember2(20, 'attending workshop'));
+        
+        console.log('=========================================');
+    </script>
+</body>
+</html>
