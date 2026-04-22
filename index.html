@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone Gym - Transform Your Body</title>
+    <link rel="stylesheet" href="gym-styles-FINAL.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><div class="logo-container">
+                <span class="logo-icon"></span><h1>FitZone Gym</h1></div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="gym-index-FINAL.html" class="active">Home</a></li>
+                <li><a href="gym-classes-FINAL.html">Classes</a></li>
+                <li><a href="gym-trainers.html">Trainers</a></li>
+                <li><a href="gym-membership.html">Membership</a></li>
+                <li><a href="gym-profile-FINAL.html">Profile</a></li>
+                <li><a href="gym-login.html">Login</a></li>
+                <li><a href="gym-cart-FINAL.html">Cart (<span class="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Transform Your Body</h1>
+            <p>Join FitZone Gym and achieve your fitness goals with expert trainers</p>
+            <a href="gym-membership.html" class="btn-primary">Join Now</a>
+            <a href="gym-classes-FINAL.html" class="btn-secondary">View Classes</a>
+        </div>
+    </section>
+
+    <!-- Featured Classes -->
+    <section class="featured">
+        <div class="container">
+            <h2>Popular Classes</h2>
+            <div class="class-grid">
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&h=400&fit=crop" alt="Strength Training">
+                        <span class="class-tag">Strength</span>
+                    </div>
+                    <div class="class-info">
+                        <h3>Strength Training</h3>
+                        <p class="trainer">Trainer: Mike Johnson</p>
+                        <p class="duration">⏱️ 60 mins | 🔥 High Intensity</p>
+                        <p class="price">₹500/session</p>
+                        <button class="btn-book" onclick="addClass('Strength Training', 500, 'Mike Johnson')">Book Class</button>
+                    </div>
+                </div>
+
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&h=400&fit=crop" alt="Yoga">
+                        <span class="class-tag">Wellness</span>
+                    </div>
+                    <div class="class-info">
+                        <h3>Power Yoga</h3>
+                        <p class="trainer">Trainer: Sarah Williams</p>
+                        <p class="duration">⏱️ 45 mins | 🧘 Medium Intensity</p>
+                        <p class="price">₹400/session</p>
+                        <button class="btn-book" onclick="addClass('Power Yoga', 400, 'Sarah Williams')">Book Class</button>
+                    </div>
+                </div>
+
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&h=400&fit=crop" alt="Cardio">
+                        <span class="class-tag">Cardio</span>
+                    </div>
+                    <div class="class-info">
+                        <h3>HIIT Cardio</h3>
+                        <p class="trainer">Trainer: Alex Martinez</p>
+                        <p class="duration">⏱️ 30 mins | 🔥 Very High Intensity</p>
+                        <p class="price">₹450/session</p>
+                        <button class="btn-book" onclick="addClass('HIIT Cardio', 450, 'Alex Martinez')">Book Class</button>
+                    </div>
+                </div>
+
+                <div class="class-card">
+                    <div class="class-image">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&h=400&fit=crop" alt="CrossFit">
+                        <span class="class-tag">CrossFit</span>
+                    </div>
+                    <div class="class-info">
+                        <h3>CrossFit Training</h3>
+                        <p class="trainer">Trainer: Chris Davis</p>
+                        <p class="duration">⏱️ 90 mins | 🔥 Extreme Intensity</p>
+                        <p class="price">₹600/session</p>
+                        <button class="btn-book" onclick="addClass('CrossFit Training', 600, 'Chris Davis')">Book Class</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Plans -->
+    <section class="membership-preview">
+        <div class="container">
+            <h2>Membership Plans</h2>
+            <div class="plan-grid">
+                <div class="plan-card">
+                    <h3>Basic</h3>
+                    <p class="plan-price">₹2,000<span>/month</span></p>
+                    <ul>
+                        <li>✅ Gym Access</li>
+                        <li>✅ Locker Facility</li>
+                        <li>❌ Personal Trainer</li>
+                        <li>❌ Diet Plan</li>
+                    </ul>
+                    <button class="btn-plan" onclick="addMembership('Basic', 2000, '1 month')">Choose Plan</button>
+                </div>
+
+                <div class="plan-card featured-plan">
+                    <span class="popular-badge">Most Popular</span>
+                    <h3>Premium</h3>
+                    <p class="plan-price">₹4,000<span>/month</span></p>
+                    <ul>
+                        <li>✅ Gym Access</li>
+                        <li>✅ Locker Facility</li>
+                        <li>✅ Personal Trainer</li>
+                        <li>✅ Diet Plan</li>
+                    </ul>
+                    <button class="btn-plan" onclick="addMembership('Premium', 4000, '1 month')">Choose Plan</button>
+                </div>
+
+                <div class="plan-card">
+                    <h3>VIP</h3>
+                    <p class="plan-price">₹6,000<span>/month</span></p>
+                    <ul>
+                        <li>✅ All Premium Features</li>
+                        <li>✅ Spa Access</li>
+                        <li>✅ Nutrition Counseling</li>
+                        <li>✅ Group Classes</li>
+                    </ul>
+                    <button class="btn-plan" onclick="addMembership('VIP', 6000, '1 month')">Choose Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+        <div class="container">
+            <h2>Why Choose FitZone?</h2>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">🏋️</div>
+                    <h3>Expert Trainers</h3>
+                    <p>Certified professionals with 10+ years experience</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💯</div>
+                    <h3>Modern Equipment</h3>
+                    <p>Latest machines and free weights</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🥗</div>
+                    <h3>Nutrition Guidance</h3>
+                    <p>Personalized diet plans included</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Flexible Timings</h3>
+                    <p>Open 5 AM - 11 PM, 7 days a week</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>FitZone Gym</h4>
+                    <p>Transform your body, transform your life.</p>
+                    <p>📍 123 Fitness Street, Mumbai</p>
+                    <p>📞 +91 98765 43210</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="gym-classes-FINAL.html">Classes</a></li>
+                        <li><a href="gym-trainers.html">Trainers</a></li>
+                        <li><a href="gym-membership.html">Membership</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Timings</h4>
+                    <p>Monday - Sunday</p>
+                    <p>5:00 AM - 11:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FitZone Gym. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="gym-cart.js"></script>
+    <script>
+        // ========== EXPERIMENT 6: ADVANCED JAVASCRIPT ==========
+        
+        // 2. CLOSURE FUNCTION - Private Cart Counter
+        const cartCounter = (function() {
+            // Private variable - cannot be accessed directly from outside
+            let itemCount = 0;
+            
+            // Public methods that can access private variable
+            return {
+                addItem: function() {
+                    itemCount++;
+                    console.log('Item added! Total items: ' + itemCount);
+                    return itemCount;
+                },
+                removeItem: function() {
+                    if (itemCount > 0) {
+                        itemCount--;
+                    }
+                    console.log('Item removed! Total items: ' + itemCount);
+                    return itemCount;
+                },
+                getCount: function() {
+                    return itemCount;
+                },
+                reset: function() {
+                    itemCount = 0;
+                    console.log('Cart reset!');
+                    return itemCount;
+                },
+                syncWithStorage: function() {
+                    const cart = getCart();
+                    itemCount = cart.reduce((total, item) => total + (item.sessions || 1), 0);
+                    return itemCount;
+                }
+            };
+        })();
+        
+        // Testing closure
+        console.log('========== CLOSURE FUNCTION ==========');
+        console.log('Initial count:', cartCounter.getCount());
+        console.log('Adding items...');
+        cartCounter.addItem();
+        cartCounter.addItem();
+        cartCounter.addItem();
+        console.log('Current count:', cartCounter.getCount());
+        cartCounter.removeItem();
+        console.log('After removal:', cartCounter.getCount());
+        console.log('Try to access itemCount directly: ', typeof itemCount); // undefined - it's private!
+        console.log('=========================================');
+    </script>
+</body>
+</html>
